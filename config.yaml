@@ -594,6 +594,9 @@ rules:
   - AND,((NETWORK,udp),(SRC-PORT,41641)),DIRECT
   - AND,((NETWORK,udp),(DST-PORT,3478)),DIRECT
   - AND,((NETWORK,udp),(DST-PORT,41641)),DIRECT
+  # DS Bot 手机链路中继直连（V7.13, 2026-11-30）：relay.dsbot.app 为华为云香港，
+  # 无规则时落入 MATCH→漏网之鱼→美国节点 5 跳，大流量同步易断。一次覆盖 relay./telemetry.
+  - DOMAIN-SUFFIX,dsbot.app,DIRECT
   # 0. 公司内网域名: 必须直连 + 内网 DNS 解析, 优先级高于广告拦截与 geosite 分流
   - DOMAIN-SUFFIX,bilibili.co,DIRECT
   - DOMAIN-SUFFIX,bilibili.local,DIRECT
