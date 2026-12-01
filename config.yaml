@@ -583,6 +583,9 @@ rules:
   # DERP 中继域名直连（V7.3）：fake-ip 劫持 derp*.tailscale.com → 中继流量绕美国 900ms
   - DOMAIN-SUFFIX,tailscale.com,DIRECT
   - DOMAIN-SUFFIX,tailscale.ts.net,DIRECT
+  # 自建 DERP 域名直连（V7.4）：BMoS derper 走 duckdns 动态域名，
+  # 被 fake-ip 劫持则 Tailscale 拿不到真实 IP → 自建中继不可用
+  - DOMAIN-SUFFIX,duckdns.org,DIRECT
   # Tailscale 进程直连（V5.4/V7.3）—— 路由器端拿不到 LAN 设备进程名 → 不匹配，由下方端口规则接管
   - PROCESS-NAME,tailscaled.exe,DIRECT
   - PROCESS-NAME,tailscale-ipn.exe,DIRECT
