@@ -2,8 +2,12 @@
 #              Fakeip.yaml - CCSwitchMulti 双组自动测速配置               #
 #                                                     -- Mihomo v1.19.28+ #
 #                                                                         #
-#  === 当前版本：V7.14（2026-12-05）===                                   #
+#  === 当前版本：V7.15（2026-12-05）===                                   #
 #  版本历史：
+#   V7.15 (12-05) DS2 断线续修（世豪批准）：游戏真身服务器 prod-ps5.wws-gs4.com（Kojima 自建域）  #
+#                  不在 geosite:playstation 内，实测落 漏网之鱼→默认代理→通用AI专线→             #
+#                  良心云美国05流媒体0.1x 不稳断线；新增 wws-gs4.com → PlayStation 组,           #
+#                  与 PSN 系统域同走香港专线（V7.13 拆的 CDN 直连不受影响）                      #
 #   V7.14 (12-05) Pad Gemini APP 报 1060 修复（世豪批准）：APP 主后端 alkami-pa.googleapis.com  #
 #                  不在 geosite:gemini 内，实测落 RULE-SET,google→通用 AI 专线→良心云美国05,     #
 #                  该出口 Google 判区 3/3=China 被拦；新增规则置 gemini 规则集之前,              #
@@ -704,6 +708,7 @@ rules:
   - RULE-SET,nintendo@cn,DIRECT
   - RULE-SET,nintendo,Nintendo
   - DOMAIN-SUFFIX,dl.playstation.net,PlayStation CDN
+  - DOMAIN-SUFFIX,wws-gs4.com,PlayStation
   - RULE-SET,playstation,PlayStation
   # 13. 国内禁的网站
   - DOMAIN-SUFFIX,lanpangyun.org,国外网站
