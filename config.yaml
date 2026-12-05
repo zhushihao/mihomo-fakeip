@@ -2,8 +2,12 @@
 #              Fakeip.yaml - CCSwitchMulti 双组自动测速配置               #
 #                                                     -- Mihomo v1.19.28+ #
 #                                                                         #
-#  === 当前版本：V7.12（2026-11-25）===                                   #
+#  === 当前版本：V7.13（2026-12-05）===                                   #
 #  版本历史：
+#   V7.13 (12-05) PS5 下载/联机分流（世豪批准，DS2 报错 50010 排障）：PlayStation 组切香港专线,     #
+#                  新增 PlayStation CDN 组(DIRECT 首位,对齐 V5.1⑤ 例外组)承接 dl.playstation.net   #
+#                  下载大流量, 规则置于 RULE-SET,playstation 之前(对齐 V5.1④ Xbox CDN 先例);       #
+#                  BMoS 已实测: 联机走[良心云]香港高速02, store-selected 记住选择                  #
 #   V7.12 (11-25) 新增域名嗅探 sniffer（世豪批准）：TUN/fake-ip 下客户端若拿着被污染的 IP 直连，      #
 #                  内核从 TLS SNI / HTTP Host 还原域名，再按域名规则走对线路（Mac 实测：污染 IP 也能  #
 #                  正确落 ChatGPT 专线）；skip-domain 保留 米家 / Apple / 公司内网(bilibili.co)      #
@@ -455,6 +459,8 @@ proxy-groups:
   - {name: Steam, "type": "select", "proxies": [默认代理, "美国 AI 专线", 美国, 香港, 日本, 台湾, 新加坡, 韩国, 全球手动, DIRECT], icon: 'https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Steam.png'}
   - {name: Nintendo, "type": "select", "proxies": [默认代理, "美国 AI 专线", 美国, 香港, 日本, 台湾, 新加坡, 韩国, 全球手动, DIRECT], icon: 'https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Nintendo.png'}
   - {name: PlayStation, "type": "select", "proxies": [DIRECT, 默认代理, "美国 AI 专线", 美国, 香港, 日本, 台湾, 新加坡, 韩国, 全球手动], icon: 'https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/PlayStation_1.png'}
+  # PlayStation 下载 CDN（大流量直连，不占专线额度；DIRECT 首位为例外组）
+  - {name: PlayStation CDN, "type": "select", "proxies": [DIRECT, 默认代理, 香港, 日本, 美国], icon: 'https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/PlayStation_1.png'}
   # 兜底
   - {name: 国外网站, "type": "select", "proxies": [默认代理, "美国 AI 专线", 美国, 香港, 日本, 台湾, 新加坡, 韩国, 全球手动, DIRECT], icon: 'https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/United_Nations.png'}
   - {name: 国内网站, "type": "select", "proxies": [DIRECT, 默认代理, 全球手动], icon: 'https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/China.png',}
@@ -692,6 +698,7 @@ rules:
   - RULE-SET,steam,Steam
   - RULE-SET,nintendo@cn,DIRECT
   - RULE-SET,nintendo,Nintendo
+  - DOMAIN-SUFFIX,dl.playstation.net,PlayStation CDN
   - RULE-SET,playstation,PlayStation
   # 13. 国内禁的网站
   - DOMAIN-SUFFIX,lanpangyun.org,国外网站
