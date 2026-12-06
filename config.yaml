@@ -2,8 +2,11 @@
 #              Fakeip.yaml - CCSwitchMulti 双组自动测速配置               #
 #                                                     -- Mihomo v1.19.28+ #
 #                                                                         #
-#  === 当前版本：V7.15（2026-12-05）===                                   #
+#  === 当前版本：V7.16（2026-12-06）===                                   #
 #  版本历史：
+#   V7.16 (12-06) DS2 断线第二域名（世豪批准）：在线后端 project-ocean.api.wwsga.me（小岛新域族   #
+#                  wwsga.me）实测同样漏网落 通用AI专线→良心云美国05流媒体0.1x；                  #
+#                  新增 DOMAIN-SUFFIX,wwsga.me → PlayStation 组, 与 wws-gs4.com 同走香港专线     #
 #   V7.15 (12-05) DS2 断线续修（世豪批准）：游戏真身服务器 prod-ps5.wws-gs4.com（Kojima 自建域）  #
 #                  不在 geosite:playstation 内，实测落 漏网之鱼→默认代理→通用AI专线→             #
 #                  良心云美国05流媒体0.1x 不稳断线；新增 wws-gs4.com → PlayStation 组,           #
@@ -709,6 +712,7 @@ rules:
   - RULE-SET,nintendo,Nintendo
   - DOMAIN-SUFFIX,dl.playstation.net,PlayStation CDN
   - DOMAIN-SUFFIX,wws-gs4.com,PlayStation
+  - DOMAIN-SUFFIX,wwsga.me,PlayStation
   - RULE-SET,playstation,PlayStation
   # 13. 国内禁的网站
   - DOMAIN-SUFFIX,lanpangyun.org,国外网站
