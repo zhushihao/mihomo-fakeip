@@ -621,6 +621,9 @@ rules:
   # 35.190.38.250，实测家宽直连 5/5 通、ping ~153ms 0丢包；无规则时落 MATCH→
   # 漏网之鱼→美国 0.1x 节点 5 跳，create_pairing_relay 连接超时。一次覆盖全部子域.
   - DOMAIN-SUFFIX,onorca.dev,DIRECT
+  # Mira 手机/外部连接中继直连（12-07，世豪指示）：relay./mirachannel./api.pub.mirasim.ai
+  # 等全部子域走 DIRECT，避免 fake-ip/代理抖动导致 enrollKey 拉取失败
+  - DOMAIN-SUFFIX,mirasim.ai,DIRECT
   # 0. 公司内网域名: 必须直连 + 内网 DNS 解析, 优先级高于广告拦截与 geosite 分流
   - DOMAIN-SUFFIX,bilibili.co,DIRECT
   - DOMAIN-SUFFIX,bilibili.local,DIRECT
