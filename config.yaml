@@ -2,8 +2,12 @@
 #              Fakeip.yaml - CCSwitchMulti 双组自动测速配置               #
 #                                                     -- Mihomo v1.19.28+ #
 #                                                                         #
-#  === 当前版本：V7.16（2026-12-06）===                                   #
+#  === 当前版本：V7.17（2026-12-10）===                                   #
 #  版本历史：
+#   V7.17 (12-10) YouTube 账号/网页域名并入 Google 组（世豪批准）：youtube 规则集排在 google 前， #
+#                  youtube.com/youtu.be/youtube-nocookie.com/youtubei.googleapis.com 原走         #
+#                  YouTube 组→默认代理→良心云美国0.1x，该出口 Google 判 China（隔离复测5/5），    #
+#                  手机 YouTube 会话中弹谷歌验证页显示「位置：中国」；视频流仍走 YouTube 组       #
 #   V7.16 (12-06) DS2 断线第二域名（世豪批准）：在线后端 project-ocean.api.wwsga.me（小岛新域族   #
 #                  wwsga.me）实测同样漏网落 通用AI专线→良心云美国05流媒体0.1x；                  #
 #                  新增 DOMAIN-SUFFIX,wwsga.me → PlayStation 组, 与 wws-gs4.com 同走香港专线     #
@@ -694,6 +698,13 @@ rules:
   - RULE-SET,emby,Emby
   - RULE-SET,tiktok,TikTok
   - RULE-SET,disney,Disney
+  # YouTube 账号/网页/接口域名并入 Google 组（12-10，世豪批准，V7.17）：youtube 规则集排在 google 之前，
+  # 这些域名原走 YouTube 组→默认代理→良心云美国 0.1x，该出口 Google 判 China（隔离实例复测 5/5），
+  # 手机 YouTube 会话中弹谷歌验证页显示「位置：中国」。视频流 googlevideo/ytimg 留 YouTube 组走低价线路
+  - DOMAIN-SUFFIX,youtube.com,Google
+  - DOMAIN-SUFFIX,youtu.be,Google
+  - DOMAIN-SUFFIX,youtube-nocookie.com,Google
+  - DOMAIN-SUFFIX,youtubei.googleapis.com,Google
   - RULE-SET,youtube,YouTube
   - RULE-SET,spotify,Spotify
   - RULE-SET,netflix,Netflix
